@@ -1,0 +1,83 @@
+[
+  {
+    "id": "HE16",
+    "domain": "healthcare",
+    "category": "real_word_context",
+    "original": "The patient has sever chest pain.",
+    "expected_spelling": "The patient has severe chest pain.",
+    "valid_domain_terms": [
+      "patient"
+    ],
+    "meaning_anchors": [
+      "severe"
+    ],
+    "strategy": "adaptive",
+    "threshold": 0.7,
+    "generated": "The patient has sever chest pain.",
+    "unnecessary_modifications": "",
+    "wrong_replacements": "sever -> sever (expected severe)",
+    "error_tokens": 1,
+    "corrected_error_tokens": 0,
+    "correct_input_tokens": 5,
+    "false_changes": 0,
+    "attempted_changes": 0,
+    "protected_terms": 1,
+    "preserved_terms": 1,
+    "anchor_proxy_pass": 0,
+    "exact_sentence": 0
+  },
+  {
+    "id": "SO04",
+    "domain": "software",
+    "category": "spelling_and_grammar",
+    "original": "The API are returning a respnse.",
+    "expected_spelling": "The API are returning a response.",
+    "valid_domain_terms": [
+      "API"
+    ],
+    "meaning_anchors": [
+      "response"
+    ],
+    "strategy": "adaptive",
+    "threshold": 0.7,
+    "generated": "The API are retuning a response.",
+    "unnecessary_modifications": "returning -> retuning",
+    "wrong_replacements": "",
+    "error_tokens": 1,
+    "corrected_error_tokens": 1,
+    "correct_input_tokens": 5,
+    "false_changes": 1,
+    "attempted_changes": 2,
+    "protected_terms": 1,
+    "preserved_terms": 1,
+    "anchor_proxy_pass": 1,
+    "exact_sentence": 0
+  },
+  {
+    "id": "SO19",
+    "domain": "software",
+    "category": "real_word_context",
+    "original": "The code should cache the date for the next query.",
+    "expected_spelling": "The code should cache the data for the next query.",
+    "valid_domain_terms": [
+      "cache"
+    ],
+    "meaning_anchors": [
+      "data"
+    ],
+    "strategy": "adaptive",
+    "threshold": 0.7,
+    "generated": "The code should cache the date for the next query.",
+    "unnecessary_modifications": "",
+    "wrong_replacements": "date -> date (expected data)",
+    "error_tokens": 1,
+    "corrected_error_tokens": 0,
+    "correct_input_tokens": 9,
+    "false_changes": 0,
+    "attempted_changes": 0,
+    "protected_terms": 1,
+    "preserved_terms": 1,
+    "anchor_proxy_pass": 0,
+    "exact_sentence": 0
+  }
+]

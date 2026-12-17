@@ -1,0 +1,2 @@
+# Standalone engine, experiments and tests use Python >= 3.10 standard library only.
+# For optional example integration, use existing Task A Flask dependency.

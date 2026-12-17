@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Domain Spell Checker | Group 62</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="brand"><div class="mark">Aa</div><div><strong>Domain Spell Checker</strong><small>BITS Pilani · NLP Applications · Group 62</small></div></div><div class="local"><span></span> Local demo</div></header>
+<main>
+  <div class="intro"><div class="eyebrow">TASK B · DOMAIN ADAPTATION</div><h1>Write with the right terminology.</h1><p>Compare general and domain-aware spelling correction in healthcare and software engineering.</p></div>
+  <nav aria-label="Demo sections"><button class="tab active" data-panel="checker">Spell checker</button><button class="tab" data-panel="evaluation">Evaluation</button><button class="tab" data-panel="dataset">Dataset</button><button class="tab" data-panel="report">Report</button></nav>
+  <section id="checker" class="panel">
+    <div class="workbench">
+      <div class="card input-card">
+        <h2>Input text</h2>
+        <div class="examples"><button id="medical" class="chip">Healthcare example</button><button id="technical" class="chip">Software example</button><button id="clear" class="chip">Clear</button></div>
+        <label for="source" class="sr">Text to check</label><textarea id="source" maxlength="10000">The patient has tachycarda and hypoglycema. The ECG results are stable.</textarea>
+        <div class="controls">
+          <label>Domain<select id="domain"><option value="auto">Auto detect</option><option value="healthcare" selected>Healthcare</option><option value="software">Software engineering</option><option value="mixed">Mixed domains</option><option value="general">General</option></select></label>
+          <label>Strategy<select id="strategy"><option value="adaptive">Domain adaptive</option><option value="general">General</option></select></label>
+          <label>Confidence threshold<select id="threshold"><option>0.55</option><option selected>0.70</option><option>0.85</option></select></label>
+        </div>
+        <div class="action"><button class="primary" id="check">Check spelling <span>→</span></button><span class="subtle" id="status" role="status"></span></div>
+      </div>
+      <div class="card output-card"><div class="card-heading"><h2>Corrected text</h2><button class="chip" id="copy" disabled>Copy</button></div>
+        <div id="output" class="output empty">Your corrected text will appear here.</div>
+        <div class="summary"><div><small>Domain</small><strong id="resolved">—</strong></div><div><small>Changes</small><strong id="count">—</strong></div><div><small>Protected terms</small><strong id="protected">—</strong></div></div>
+        <p class="note">Review all changes before use. Confidence is a candidate-ranking score, not a probability.</p>
+      </div>
+    </div>
+    <div class="card decision-card"><h2>Review candidates</h2><p class="subtle">Choose an alternative or keep the original word.</p><div id="decisions" class="empty">Run the checker to review decisions.</div></div>
+  </section>
+  <section id="evaluation" class="panel" hidden>
+    <div class="card"><div class="card-heading"><div><h2>Performance evaluation</h2><p class="subtle">40 held-out sentences · actual standalone results · spelling only</p></div><a href="/download/metrics.csv" class="chip">Download metrics CSV</a></div>
+    <div class="controls small"><label>Domain<select id="eval-domain"><option value="all">All domains</option><option value="healthcare">Healthcare</option><option value="software">Software</option></select></label><label>Threshold<select id="eval-threshold"><option>0.55</option><option selected>0.70</option><option>0.85</option></select></label></div>
+    <div id="metric-cards" class="metric-grid"></div><div class="table-scroll"><table><thead><tr><th>Strategy</th><th>Threshold</th><th>Correction accuracy</th><th>False correction rate</th><th>Term preservation</th><th>Meaning-anchor proxy</th><th>Exact sentences</th></tr></thead><tbody id="metrics"></tbody></table></div>
+    <p class="note">Meaning-anchor proxy is not a full semantic-preservation measurement. Combined grammar evaluation is pending.</p>
+    </div>
+    <div class="card"><div class="card-heading"><h2>Prediction details</h2><a class="chip" href="/download/predictions.csv">Download predictions CSV</a></div><div class="controls small"><label>Strategy<select id="pred-strategy"><option value="adaptive">Domain adaptive</option><option value="general">General</option></select></label><label>Show<select id="pred-filter"><option value="all">All sentences</option><option value="fail">Failures only</option></select></label></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>Original</th><th>Expected</th><th>Generated</th><th>Result</th></tr></thead><tbody id="predictions"></tbody></table></div></div>
+  </section>
+  <section id="dataset" class="panel" hidden><div class="card"><div class="card-heading"><div><h2>Labelled evaluation dataset</h2><p class="subtle">20 healthcare + 20 software engineering sentences</p></div><a href="/download/heldout.json" class="chip">Download JSON</a></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>Domain</th><th>Category</th><th>Original</th><th>Expected spelling</th></tr></thead><tbody id="dataset-rows"></tbody></table></div></div></section>
+  <section id="report" class="panel" hidden><div class="card"><div class="card-heading"><h2>Task B spelling report</h2><a href="/download/report.md" class="chip">Download report</a></div><div id="report-body" class="report-body">Loading…</div></div></section>
+</main>
+<footer>Task B spelling component · Standalone demonstration · No external services</footer>
+<script src="/app.js"></script></body></html>
