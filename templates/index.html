@@ -1,188 +1,162 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>AI Spell Checker</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+  <meta charset="UTF-8">
+  <title>Intelligent Domain-Adaptive Spell & Grammar Checker</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 980px; margin: 2rem auto; padding: 0 1rem; background: #f8fafc; color: #0f172a; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    h1 { font-size: 1.45rem; margin-top: 0; }
+    .controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+    select, input[type="range"], button { padding: 0.5rem 0.75rem; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.95rem; }
+    button.primary { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    button.primary:hover { background: #1d4ed8; }
+    textarea { width: 100%; height: 120px; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 1rem; box-sizing: border-box; }
+    .highlighted-box { line-height: 1.8; font-size: 1.05rem; padding: 1rem; background: #f1f5f9; border-radius: 8px; min-height: 60px; white-space: pre-wrap; }
+    .err-non_word { background: #fee2e2; border-bottom: 2px solid #dc2626; padding: 2px 4px; border-radius: 4px; cursor: pointer; }
+    .err-real_word_context { background: #fef3c7; border-bottom: 2px solid #d97706; padding: 2px 4px; border-radius: 4px; cursor: pointer; }
+    .err-grammar { background: #e0e7ff; border-bottom: 2px solid #4f46e5; padding: 2px 4px; border-radius: 4px; cursor: pointer; }
+    .issue-item { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.85rem; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .badge { font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; }
+    .badge-non_word { background: #fee2e2; color: #991b1b; }
+    .badge-real_word_context { background: #fef3c7; color: #92400e; }
+    .badge-grammar { background: #e0e7ff; color: #3730a3; }
+    .cand-btn { margin-right: 0.4rem; margin-top: 0.3rem; cursor: pointer; background: #f8fafc; }
+    .cand-btn.active { background: #16a34a; color: white; border-color: #16a34a; font-weight: 600; }
+    .reject-btn.active { background: #64748b; color: white; border-color: #64748b; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
 </head>
-
 <body>
+  <div class="card">
+    <h1>Intelligent Spell & Domain-Adaptive Grammar Checker</h1>
+    <div class="controls">
+      <label>Domain:
+        <select id="domain">
+          <option value="general">General (Task A)</option>
+          <option value="healthcare">Healthcare & Clinical (Task B)</option>
+          <option value="software">Software Engineering (Task B)</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="checkGrammar" checked> Enable Grammar Check</label>
+      <label>Confidence Threshold: <span id="threshVal">0.55</span>
+        <input type="range" id="threshold" min="0.30" max="0.90" step="0.05" value="0.55" oninput="document.getElementById('threshVal').innerText=this.value">
+      </label>
+      <button class="primary" onclick="runCheck()">Analyze Text</button>
+    </div>
+    <textarea id="inputText" placeholder="Enter multiple sentences here...">The patient was prescribed 500 mg metformin bid for hypertension, and their recieve a follow-up ECG next week. We also deployed an microservice API to their server.</textarea>
+  </div>
 
-<div class="container">
+  <div class="card">
+    <h3>Detected Errors & Interactive Review</h3>
+    <div id="highlightedView" class="highlighted-box">Click "Analyze Text" to inspect errors...</div>
+    <div id="issuesList" style="margin-top: 1rem;"></div>
+  </div>
 
-    <h1>NLP Application - Assignment 1</h1>
-    <h1>Intelligent Spell Checker with Domain - Adaptive Grammar Correction</h1>
-    <label for="approach">Correction approach</label>
-    <select id="approach">
-        <option value="proposed">Task A - Proposed (context-aware)</option>
-        <option value="baseline">Task A - Baseline (dictionary/edit distance)</option>
-        <option value="strategy1">Task B - General Purpose Spell Checker</option>
-        <option value="strategy2">Task B - Domain Adaptive Spell Checker</option>
-    </select>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Original Text</h3>
+      <div id="origOutput" class="highlighted-box"></div>
+    </div>
+    <div class="card">
+      <h3>Final Corrected Text</h3>
+      <div id="finalOutput" class="highlighted-box"></div>
+    </div>
+  </div>
 
-    <label for="domain">Application domain</label>
-    <select id="domain">
-        <option value="auto">Auto-detect</option>
-        <option value="healthcare">Healthcare</option>
-        <option value="software_engineering">Software engineering</option>
-        <option value="both">Mixed / both domains</option>
-    </select>
+  <script>
+    let currentData = null;
+    let userSelections = {}; // token_index -> chosen string
 
-    <p>Enter text containing multiple sentences.</p>
+    async function runCheck() {
+      const text = document.getElementById("inputText").value;
+      const domain = document.getElementById("domain").value;
+      const check_grammar = document.getElementById("checkGrammar").checked;
+      const confidence_threshold = parseFloat(document.getElementById("threshold").value);
 
-    <textarea id="inputText"
-              placeholder="Enter your text here..."></textarea>
+      const res = await fetch("/api/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, domain, check_grammar, confidence_threshold })
+      });
+      currentData = await res.json();
+      userSelections = {};
+      currentData.issues.forEach(iss => {
+        userSelections[iss.token_index] = iss.recommended;
+      });
+      renderAll();
+    }
 
-    <button onclick="checkSpelling()">
-        Check Spelling
-    </button>
+    function selectReplacement(tokenIndex, word) {
+      userSelections[tokenIndex] = word;
+      renderAll();
+    }
 
-    <h2>Detected Errors</h2>
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
 
-    <div id="highlightedText"></div>
+    function renderAll() {
+      if (!currentData) return;
+      const text = currentData.original_text;
+      const issues = currentData.issues;
 
-    <div id="errorContainer"></div>
+      // 1. Highlighted inline view
+      let html = "";
+      let cursor = 0;
+      issues.forEach(iss => {
+        html += escapeHtml(text.slice(cursor, iss.start));
+        const cls = iss.error_type.startsWith("grammar") ? "err-grammar" : `err-${iss.error_type}`;
+        html += `<span class="${cls}" title="${escapeHtml(iss.reason)}">${escapeHtml(iss.original)}</span>`;
+        cursor = iss.end;
+      });
+      html += escapeHtml(text.slice(cursor));
+      document.getElementById("highlightedView").innerHTML = html;
 
-    <button onclick="applyCorrections()">
-        Apply Selected Corrections
-    </button>
+      // 2. Interactive candidate cards
+      const listDiv = document.getElementById("issuesList");
+      if (issues.length === 0) {
+        listDiv.innerHTML = "<p>No spelling or grammar errors detected above the confidence threshold.</p>";
+      } else {
+        listDiv.innerHTML = issues.map(iss => {
+          const chosen = userSelections[iss.token_index];
+          const badgeCls = iss.error_type.startsWith("grammar") ? "badge-grammar" : `badge-${iss.error_type}`;
+          const candButtons = iss.candidates.map(c => {
+            const isActive = chosen === c.word ? "active" : "";
+            return `<button class="cand-btn ${isActive}" onclick="selectReplacement(${iss.token_index}, '${c.word.replace(/'/g, "\\'")}')">
+              ${escapeHtml(c.word)} (${c.score.toFixed(3)})
+            </button>`;
+          }).join("");
 
-    <h2>Original Text</h2>
+          const rejectActive = chosen === iss.original ? "active" : "";
+          return `
+            <div class="issue-item">
+              <div>
+                <span class="badge ${badgeCls}">${iss.error_type}</span>
+                <strong>"${escapeHtml(iss.original)}"</strong> — <small>${escapeHtml(iss.reason)}</small>
+                <div>${candButtons}
+                  <button class="cand-btn reject-btn ${rejectActive}" onclick="selectReplacement(${iss.token_index}, '${iss.original.replace(/'/g, "\\'")}')">
+                    Reject (Keep "${escapeHtml(iss.original)}")
+                  </button>
+                </div>
+              </div>
+            </div>`;
+        }).join("");
+      }
 
-    <div id="originalText" class="output"></div>
-
-    <h2>Corrected Text</h2>
-
-    <div id="correctedText" class="output"></div>
-
-    <!-- Evaluation is added to the existing page. -->
-    <section class="evaluation-section">
-        <h2>Spell Checker Evaluation</h2>
-        <p>
-            Compare the Baseline and Proposed spell-checking approaches
-            using the evaluation dataset.
-        </p>
-
-        <form action="{{ url_for('evaluate_spell_checkers') }}"
-              method="POST">
-            <button type="submit" class="evaluation-button">
-                Run Evaluation For Task A
-            </button>
-        </form>
-
-        <form action="{{ url_for('evaluate_spell_checkers_taskb') }}"
-              method="POST">
-            <button type="submit" class="evaluation-button">
-                Run Evaluation For Task B
-            </button>
-        </form>
-
-        {% if evaluation_error %}
-            <p class="evaluation-error">
-                Evaluation failed: {{ evaluation_error }}
-            </p>
-        {% endif %}
-
-        {% if taskb %}
-            <p>
-                Domain 1 : {{ domain_1 }}
-            <p>
-            <p>
-                Domain 2 : {{ domain_2 }}
-            </p>
-        {% endif %}
-
-        {% if evaluation_summaries %}
-            <h3>Performance Comparison</h3>
-
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Metric</th>
-                            {% for summary in evaluation_summaries %}
-                                <th>{{ summary.approach|title }}</th>
-                            {% endfor %}
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for label, key in [
-                            ('True Positives', 'TP'),
-                            ('False Positives', 'FP'),
-                            ('False Negatives', 'FN'),
-                            ('Precision', 'precision'),
-                            ('Recall', 'recall'),
-                            ('F1 Score', 'f1'),
-                            ('Correction Accuracy', 'correction_accuracy'),
-                            ('False Correction Rate', 'false_correction_rate'),
-                            ('Correct Corrections', 'correct_corrections')
-                        ] %}
-                            <tr>
-                                <td>{{ label }}</td>
-                                {% for summary in evaluation_summaries %}
-                                    <td>{{ summary[key] }}</td>
-                                {% endfor %}
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-
-            <h3>Sentence-wise Evaluation Details</h3>
-
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th rowspan="2">Sentence ID</th>
-                            <th rowspan="2">Gold Errors</th>
-
-                            <th colspan="4">Baseline</th>
-                            <th colspan="4">Proposed</th>
-                        </tr>
-                        <tr>
-                            <th>Predicted Errors</th>
-                            <th>TP</th>
-                            <th>FP</th>
-                            <th>FN</th>
-                            <th>Predicted Errors</th>
-                            <th>TP</th>
-                            <th>FP</th>
-                            <th>FN</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for row in evaluation_details %}
-                            <tr>
-                                <td>{{ row.sentence_id }}</td>
-                                <td>{{ row.gold_errors }}</td>
-                                <td>{{ row.baseline_predicted_errors or row.strategy1_predicted_errors }}</td>
-                                <td>{{ row.baseline_true_positives or row.strategy1_true_positives }}</td>
-                                <td>{{ row.baseline_false_positives or row.strategy1_false_positives }}</td>
-                                <td>{{ row.baseline_false_negatives or row.strategy1_false_negatives }}</td>
-                                <td>{{ row.proposed_predicted_errors or row.strategy2_predicted_errors }}</td>
-                                <td>{{ row.proposed_true_positives or row.strategy2_true_positives }}</td>
-                                <td>{{ row.proposed_false_positives or row.strategy2_false_positives }}</td>
-                                <td>{{ row.proposed_false_negatives or row.strategy2_false_negatives }}</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-
-            <p>
-                Reports saved to
-                <code>{{ summary_path }}</code>
-                and
-                <code>{{ csv_path }}</code>.
-            </p>
-        {% endif %}
-    </section>
-
-</div>
-
-<script src="{{ url_for('static', filename='script.js') }}"></script>
-
+      // 3. Original & Final Corrected Text
+      document.getElementById("origOutput").innerText = text;
+      let finalStr = "";
+      let fCursor = 0;
+      issues.forEach(iss => {
+        finalStr += text.slice(fCursor, iss.start);
+        finalStr += userSelections[iss.token_index];
+        fCursor = iss.end;
+      });
+      finalStr += text.slice(fCursor);
+      document.getElementById("finalOutput").innerText = finalStr;
+    }
+  </script>
 </body>
 </html>

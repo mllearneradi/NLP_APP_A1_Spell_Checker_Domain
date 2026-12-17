@@ -1,0 +1,23 @@
+[
+  {"id": 1, "domain": "healthcare", "category": "domain_terminology", "original": "Patient presented with acute dyspnea and bilateral lower extremity edema.", "expected": "Patient presented with acute dyspnea and bilateral lower extremity edema."},
+  {"id": 2, "domain": "healthcare", "category": "domain_abbreviations", "original": "Administer 500 mg metformin po bid and monitor BP and SpO2.", "expected": "Administer 500 mg metformin po bid and monitor BP and SpO2."},
+  {"id": 3, "domain": "healthcare", "category": "spelling_and_grammar", "original": "She were prescribed amoxicilin for an acute infection.", "expected": "She was prescribed amoxicillin for an acute infection."},
+  {"id": 4, "domain": "healthcare", "category": "spelling_and_grammar", "original": "The nurse administered a intravenous analgesic stat.", "expected": "The nurse administered an intravenous analgesic stat."},
+  {"id": 5, "domain": "healthcare", "category": "cross_domain_polysemy", "original": "Increase the daily dose to 20 mg if symptoms persist.", "expected": "Increase the daily dose to 20 mg if symptoms persist."},
+  {"id": 6, "domain": "healthcare", "category": "domain_structure", "original": "Patient afebrile with normal sinus rhythm on ECG.", "expected": "Patient afebrile with normal sinus rhythm on ECG."},
+  {"id": 7, "domain": "healthcare", "category": "ambiguous_candidates", "original": "Order an MRI and CBC prior to surgical prophylaxis.", "expected": "Order an MRI and CBC prior to surgical prophylaxis."},
+  {"id": 8, "domain": "healthcare", "category": "semantic_critical", "original": "Contraindicated in patients with severe hypotension.", "expected": "Contraindicated in patients with severe hypotension."},
+  {"id": 9, "domain": "healthcare", "category": "spelling_and_grammar", "original": "The physician will reviews the BMP lab results tomorrow.", "expected": "The physician will review the BMP lab results tomorrow."},
+  {"id": 10, "domain": "healthcare", "category": "correct_no_change", "original": "Auscultation revealed clear lung fields without wheezing.", "expected": "Auscultation revealed clear lung fields without wheezing."},
+
+  {"id": 11, "domain": "software", "category": "domain_terminology", "original": "The containerized microservice uses asynchronous serialization for payloads.", "expected": "The containerized microservice uses asynchronous serialization for payloads."},
+  {"id": 12, "domain": "software", "category": "domain_abbreviations", "original": "Configure the REST API endpoint with JWT authentication and TLS.", "expected": "Configure the REST API endpoint with JWT authentication and TLS."},
+  {"id": 13, "domain": "software", "category": "spelling_and_grammar", "original": "They is refactoring the legacy midleware to reduce latency.", "expected": "They are refactoring the legacy middleware to reduce latency."},
+  {"id": 14, "domain": "software", "category": "spelling_and_grammar", "original": "We deployed a idempotent webhook handler on Kubernetes.", "expected": "We deployed an idempotent webhook handler on Kubernetes."},
+  {"id": 15, "domain": "software", "category": "cross_domain_polysemy", "original": "Flush the Redis cache before running the integration suite.", "expected": "Flush the Redis cache before running the integration suite."},
+  {"id": 16, "domain": "software", "category": "domain_structure", "original": "Run the linter via CLI before opening a PR.", "expected": "Run the linter via CLI before opening a PR."},
+  {"id": 17, "domain": "software", "category": "ambiguous_candidates", "original": "The SQL query caused a deadlock on the primary table.", "expected": "The SQL query caused a deadlock on the primary table."},
+  {"id": 18, "domain": "software", "category": "semantic_critical", "original": "Enable immutability on the storage bucket to prevent deletion.", "expected": "Enable immutability on the storage bucket to prevent deletion."},
+  {"id": 19, "domain": "software", "category": "spelling_and_grammar", "original": "The pipeline will deploys the Docker image after QA.", "expected": "The pipeline will deploy the Docker image after QA."},
+  {"id": 20, "domain": "software", "category": "correct_no_change", "original": "High throughput requires careful thread concurrency management.", "expected": "High throughput requires careful thread concurrency management."}
+]
