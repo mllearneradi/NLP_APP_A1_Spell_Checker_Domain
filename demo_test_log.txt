@@ -1,6 +1,0 @@
-2026-12-17 — Local demo verification
-- Existing domain_spell unit tests: 9/9 passed.
-- Python local_app.py syntax check: passed.
-- Browser JavaScript syntax check (node --check): passed.
-- Local HTTP smoke tests: HTML, JavaScript, evaluation API (40 dataset rows), metrics CSV, healthcare and software correction endpoints passed.
-- Native Windows batch execution and interactive browser rendering were not tested in this Linux runtime; Chromium executable was unavailable.
