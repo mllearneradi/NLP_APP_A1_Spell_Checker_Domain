@@ -1,0 +1,14 @@
+test_adapter_serialization (test_engine.DomainSpellTests.test_adapter_serialization) ... ok
+test_candidate_and_original_offset (test_engine.DomainSpellTests.test_candidate_and_original_offset) ... ok
+test_distance_transposition (test_engine.DomainSpellTests.test_distance_transposition) ... ok
+test_domain_detection (test_engine.DomainSpellTests.test_domain_detection) ... ok
+test_domain_protection (test_engine.DomainSpellTests.test_domain_protection) ... ok
+test_grammar_not_changed (test_engine.DomainSpellTests.test_grammar_not_changed) ... ok
+test_input_validation (test_engine.DomainSpellTests.test_input_validation) ... ok
+test_threshold (test_engine.DomainSpellTests.test_threshold) ... ok
+test_unknown_token_and_identifiers (test_engine.DomainSpellTests.test_unknown_token_and_identifiers) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.228s
+
+OK
