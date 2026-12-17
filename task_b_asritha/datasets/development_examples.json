@@ -1,0 +1,6 @@
+[
+  {"domain":"healthcare","input":"The diagnosis mentions anemia and leukoctye count.","expected":"The diagnosis mentions anemia and leukocyte count."},
+  {"domain":"healthcare","input":"The clinical note records urinalysis.","expected":"The clinical note records urinalysis."},
+  {"domain":"software","input":"The reposiory contains a Python script.","expected":"The repository contains a Python script."},
+  {"domain":"software","input":"The CLI invokes a regex.","expected":"The CLI invokes a regex."}
+]

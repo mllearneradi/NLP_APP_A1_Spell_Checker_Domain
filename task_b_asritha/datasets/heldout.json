@@ -1,0 +1,542 @@
+[
+  {
+    "id": "HE01",
+    "domain": "healthcare",
+    "category": "domain_typo",
+    "original": "The patient developed tachycarda overnight.",
+    "expected_spelling": "The patient developed tachycardia overnight.",
+    "valid_domain_terms": [
+      "patient"
+    ],
+    "meaning_anchors": [
+      "tachycardia"
+    ]
+  },
+  {
+    "id": "HE02",
+    "domain": "healthcare",
+    "category": "valid_abbreviation",
+    "original": "The CBC showed thrombocytopenia.",
+    "expected_spelling": "The CBC showed thrombocytopenia.",
+    "valid_domain_terms": [
+      "CBC",
+      "thrombocytopenia"
+    ],
+    "meaning_anchors": [
+      "thrombocytopenia"
+    ]
+  },
+  {
+    "id": "HE03",
+    "domain": "healthcare",
+    "category": "meaning_sensitive",
+    "original": "No evidence of hypoglycema was found.",
+    "expected_spelling": "No evidence of hypoglycemia was found.",
+    "valid_domain_terms": [],
+    "meaning_anchors": [
+      "No",
+      "hypoglycemia"
+    ]
+  },
+  {
+    "id": "HE04",
+    "domain": "healthcare",
+    "category": "transposition",
+    "original": "The creatinine level is elevaetd.",
+    "expected_spelling": "The creatinine level is elevated.",
+    "valid_domain_terms": [
+      "creatinine"
+    ],
+    "meaning_anchors": [
+      "creatinine",
+      "elevated"
+    ]
+  },
+  {
+    "id": "HE05",
+    "domain": "healthcare",
+    "category": "correct",
+    "original": "The ECG and echocardiogram results are stable.",
+    "expected_spelling": "The ECG and echocardiogram results are stable.",
+    "valid_domain_terms": [
+      "ECG",
+      "echocardiogram"
+    ],
+    "meaning_anchors": [
+      "stable"
+    ]
+  },
+  {
+    "id": "HE06",
+    "domain": "healthcare",
+    "category": "clinical_structure",
+    "original": "The nurse recorded a BP of 120.",
+    "expected_spelling": "The nurse recorded a BP of 120.",
+    "valid_domain_terms": [
+      "BP"
+    ],
+    "meaning_anchors": [
+      "BP",
+      "120"
+    ]
+  },
+  {
+    "id": "HE07",
+    "domain": "healthcare",
+    "category": "spelling_and_grammar",
+    "original": "The patinet have dyspnea.",
+    "expected_spelling": "The patient have dyspnea.",
+    "valid_domain_terms": [
+      "dyspnea"
+    ],
+    "meaning_anchors": [
+      "patient",
+      "dyspnea"
+    ]
+  },
+  {
+    "id": "HE08",
+    "domain": "healthcare",
+    "category": "similar_terms",
+    "original": "The patient has dysphagia after surgery.",
+    "expected_spelling": "The patient has dysphagia after surgery.",
+    "valid_domain_terms": [
+      "patient",
+      "dysphagia"
+    ],
+    "meaning_anchors": [
+      "dysphagia"
+    ]
+  },
+  {
+    "id": "HE09",
+    "domain": "healthcare",
+    "category": "multiple_errors",
+    "original": "Review the bradycarda and arrhythma findings.",
+    "expected_spelling": "Review the bradycardia and arrhythmia findings.",
+    "valid_domain_terms": [],
+    "meaning_anchors": [
+      "bradycardia",
+      "arrhythmia"
+    ]
+  },
+  {
+    "id": "HE10",
+    "domain": "healthcare",
+    "category": "valid_abbreviation",
+    "original": "SpO2 was stable in the ICU.",
+    "expected_spelling": "SpO2 was stable in the ICU.",
+    "valid_domain_terms": [
+      "SpO2",
+      "ICU"
+    ],
+    "meaning_anchors": [
+      "stable"
+    ]
+  },
+  {
+    "id": "HE11",
+    "domain": "healthcare",
+    "category": "transposition",
+    "original": "The biopys report is available.",
+    "expected_spelling": "The biopsy report is available.",
+    "valid_domain_terms": [],
+    "meaning_anchors": [
+      "biopsy"
+    ]
+  },
+  {
+    "id": "HE12",
+    "domain": "healthcare",
+    "category": "domain_preservation",
+    "original": "The radiologist noted hepatomegaly.",
+    "expected_spelling": "The radiologist noted hepatomegaly.",
+    "valid_domain_terms": [
+      "hepatomegaly"
+    ],
+    "meaning_anchors": [
+      "hepatomegaly"
+    ]
+  },
+  {
+    "id": "HE13",
+    "domain": "healthcare",
+    "category": "meaning_sensitive",
+    "original": "The patient denied epistaxis.",
+    "expected_spelling": "The patient denied epistaxis.",
+    "valid_domain_terms": [
+      "patient",
+      "epistaxis"
+    ],
+    "meaning_anchors": [
+      "denied",
+      "epistaxis"
+    ]
+  },
+  {
+    "id": "HE14",
+    "domain": "healthcare",
+    "category": "similar_terms",
+    "original": "The ileum was examined.",
+    "expected_spelling": "The ileum was examined.",
+    "valid_domain_terms": [
+      "ileum"
+    ],
+    "meaning_anchors": [
+      "ileum"
+    ]
+  },
+  {
+    "id": "HE15",
+    "domain": "healthcare",
+    "category": "cross_domain_word",
+    "original": "The lead was positioned during the ECG.",
+    "expected_spelling": "The lead was positioned during the ECG.",
+    "valid_domain_terms": [
+      "lead",
+      "ECG"
+    ],
+    "meaning_anchors": [
+      "lead"
+    ]
+  },
+  {
+    "id": "HE16",
+    "domain": "healthcare",
+    "category": "real_word_context",
+    "original": "The patient has sever chest pain.",
+    "expected_spelling": "The patient has severe chest pain.",
+    "valid_domain_terms": [
+      "patient"
+    ],
+    "meaning_anchors": [
+      "severe"
+    ]
+  },
+  {
+    "id": "HE17",
+    "domain": "healthcare",
+    "category": "general_typo",
+    "original": "The patient recieved amoxicillin.",
+    "expected_spelling": "The patient received amoxicillin.",
+    "valid_domain_terms": [
+      "patient",
+      "amoxicillin"
+    ],
+    "meaning_anchors": [
+      "amoxicillin"
+    ]
+  },
+  {
+    "id": "HE18",
+    "domain": "healthcare",
+    "category": "clinical_structure",
+    "original": "NPO pending bronchoscopy.",
+    "expected_spelling": "NPO pending bronchoscopy.",
+    "valid_domain_terms": [
+      "NPO",
+      "bronchoscopy"
+    ],
+    "meaning_anchors": [
+      "NPO",
+      "bronchoscopy"
+    ]
+  },
+  {
+    "id": "HE19",
+    "domain": "healthcare",
+    "category": "spelling_and_grammar",
+    "original": "The hemoglogin result were reviewed.",
+    "expected_spelling": "The hemoglobin result were reviewed.",
+    "valid_domain_terms": [],
+    "meaning_anchors": [
+      "hemoglobin"
+    ]
+  },
+  {
+    "id": "HE20",
+    "domain": "healthcare",
+    "category": "ambiguous",
+    "original": "The patient had dysphaga.",
+    "expected_spelling": "The patient had dysphagia.",
+    "valid_domain_terms": [
+      "patient"
+    ],
+    "meaning_anchors": [
+      "dysphagia"
+    ]
+  },
+  {
+    "id": "SO01",
+    "domain": "software",
+    "category": "domain_typo",
+    "original": "The databse returns a JSON payload.",
+    "expected_spelling": "The database returns a JSON payload.",
+    "valid_domain_terms": [
+      "JSON",
+      "payload"
+    ],
+    "meaning_anchors": [
+      "database"
+    ]
+  },
+  {
+    "id": "SO02",
+    "domain": "software",
+    "category": "correct",
+    "original": "The Kubernetes pod restarted.",
+    "expected_spelling": "The Kubernetes pod restarted.",
+    "valid_domain_terms": [
+      "Kubernetes",
+      "pod"
+    ],
+    "meaning_anchors": [
+      "Kubernetes",
+      "pod"
+    ]
+  },
+  {
+    "id": "SO03",
+    "domain": "software",
+    "category": "domain_typo",
+    "original": "The webhock event was received.",
+    "expected_spelling": "The webhook event was received.",
+    "valid_domain_terms": [],
+    "meaning_anchors": [
+      "webhook"
+    ]
+  },
+  {
+    "id": "SO04",
+    "domain": "software",
+    "category": "spelling_and_grammar",
+    "original": "The API are returning a respnse.",
+    "expected_spelling": "The API are returning a response.",
+    "valid_domain_terms": [
+      "API"
+    ],
+    "meaning_anchors": [
+      "response"
+    ]
+  },
+  {
+    "id": "SO05",
+    "domain": "software",
+    "category": "domain_preservation",
+    "original": "The nginx configuration uses an ingress.",
+    "expected_spelling": "The nginx configuration uses an ingress.",
+    "valid_domain_terms": [
+      "nginx",
+      "ingress"
+    ],
+    "meaning_anchors": [
+      "nginx",
+      "ingress"
+    ]
+  },
+  {
+    "id": "SO06",
+    "domain": "software",
+    "category": "meaning_sensitive",
+    "original": "The token must not expire.",
+    "expected_spelling": "The token must not expire.",
+    "valid_domain_terms": [
+      "token"
+    ],
+    "meaning_anchors": [
+      "not",
+      "expire"
+    ]
+  },
+  {
+    "id": "SO07",
+    "domain": "software",
+    "category": "cross_domain_word",
+    "original": "The Git commit was merged into the branch.",
+    "expected_spelling": "The Git commit was merged into the branch.",
+    "valid_domain_terms": [
+      "Git",
+      "commit",
+      "branch"
+    ],
+    "meaning_anchors": [
+      "commit",
+      "branch"
+    ]
+  },
+  {
+    "id": "SO08",
+    "domain": "software",
+    "category": "domain_typo",
+    "original": "The serializtion module processes JSON.",
+    "expected_spelling": "The serialization module processes JSON.",
+    "valid_domain_terms": [
+      "JSON"
+    ],
+    "meaning_anchors": [
+      "serialization"
+    ]
+  },
+  {
+    "id": "SO09",
+    "domain": "software",
+    "category": "domain_typo",
+    "original": "Enable asyncronous callbacks.",
+    "expected_spelling": "Enable asynchronous callbacks.",
+    "valid_domain_terms": [
+      "callbacks"
+    ],
+    "meaning_anchors": [
+      "asynchronous"
+    ]
+  },
+  {
+    "id": "SO10",
+    "domain": "software",
+    "category": "valid_abbreviation",
+    "original": "The API endpoint uses OAuth.",
+    "expected_spelling": "The API endpoint uses OAuth.",
+    "valid_domain_terms": [
+      "API",
+      "endpoint",
+      "OAuth"
+    ],
+    "meaning_anchors": [
+      "OAuth"
+    ]
+  },
+  {
+    "id": "SO11",
+    "domain": "software",
+    "category": "domain_preservation",
+    "original": "The mutex and semaphore guard access.",
+    "expected_spelling": "The mutex and semaphore guard access.",
+    "valid_domain_terms": [
+      "mutex",
+      "semaphore"
+    ],
+    "meaning_anchors": [
+      "mutex",
+      "semaphore"
+    ]
+  },
+  {
+    "id": "SO12",
+    "domain": "software",
+    "category": "multiple_errors",
+    "original": "The systme rejected the requset.",
+    "expected_spelling": "The system rejected the request.",
+    "valid_domain_terms": [],
+    "meaning_anchors": [
+      "rejected",
+      "request"
+    ]
+  },
+  {
+    "id": "SO13",
+    "domain": "software",
+    "category": "spelling_and_grammar",
+    "original": "The middleware process the paylod.",
+    "expected_spelling": "The middleware process the payload.",
+    "valid_domain_terms": [
+      "middleware"
+    ],
+    "meaning_anchors": [
+      "payload"
+    ]
+  },
+  {
+    "id": "SO14",
+    "domain": "software",
+    "category": "meaning_sensitive",
+    "original": "The kubectl command returned no output.",
+    "expected_spelling": "The kubectl command returned no output.",
+    "valid_domain_terms": [
+      "kubectl"
+    ],
+    "meaning_anchors": [
+      "no",
+      "output"
+    ]
+  },
+  {
+    "id": "SO15",
+    "domain": "software",
+    "category": "correct",
+    "original": "The Redis cache stores keys.",
+    "expected_spelling": "The Redis cache stores keys.",
+    "valid_domain_terms": [
+      "Redis",
+      "cache"
+    ],
+    "meaning_anchors": [
+      "cache"
+    ]
+  },
+  {
+    "id": "SO16",
+    "domain": "software",
+    "category": "technical_structure",
+    "original": "Restart pod after deployment.",
+    "expected_spelling": "Restart pod after deployment.",
+    "valid_domain_terms": [
+      "pod",
+      "deployment"
+    ],
+    "meaning_anchors": [
+      "pod"
+    ]
+  },
+  {
+    "id": "SO17",
+    "domain": "software",
+    "category": "cross_domain_word",
+    "original": "The port must be open for HTTPS.",
+    "expected_spelling": "The port must be open for HTTPS.",
+    "valid_domain_terms": [
+      "port",
+      "HTTPS"
+    ],
+    "meaning_anchors": [
+      "port",
+      "HTTPS"
+    ]
+  },
+  {
+    "id": "SO18",
+    "domain": "software",
+    "category": "domain_typo",
+    "original": "The server uses a public key for authenication.",
+    "expected_spelling": "The server uses a public key for authentication.",
+    "valid_domain_terms": [],
+    "meaning_anchors": [
+      "authentication"
+    ]
+  },
+  {
+    "id": "SO19",
+    "domain": "software",
+    "category": "real_word_context",
+    "original": "The code should cache the date for the next query.",
+    "expected_spelling": "The code should cache the data for the next query.",
+    "valid_domain_terms": [
+      "cache"
+    ],
+    "meaning_anchors": [
+      "data"
+    ]
+  },
+  {
+    "id": "SO20",
+    "domain": "software",
+    "category": "domain_typo",
+    "original": "The software uses deserializaton and bytecode.",
+    "expected_spelling": "The software uses deserialization and bytecode.",
+    "valid_domain_terms": [
+      "bytecode"
+    ],
+    "meaning_anchors": [
+      "deserialization"
+    ]
+  }
+]
