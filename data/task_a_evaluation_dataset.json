@@ -1,0 +1,384 @@
+[
+  {
+    "id": "S01",
+    "text": "I recieved your mail yesterday.",
+    "errors": [
+      {
+        "start": 2,
+        "end": 10,
+        "original": "recieved",
+        "correction": "received",
+        "type": "non_word"
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "text": "The student has a good knowlege of Python.",
+    "errors": [
+      {
+        "start": 23,
+        "end": 31,
+        "original": "knowlege",
+        "correction": "knowledge",
+        "type": "non_word"
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "text": "Please correct the speling mistakes in this paragraph.",
+    "errors": [
+      {
+        "start": 19,
+        "end": 26,
+        "original": "speling",
+        "correction": "spelling",
+        "type": "non_word"
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "text": "She definately wants to attend the meeting.",
+    "errors": [
+      {
+        "start": 4,
+        "end": 14,
+        "original": "definately",
+        "correction": "definitely",
+        "type": "non_word"
+      }
+    ]
+  },
+  {
+    "id": "S05",
+    "text": "The enviroment variables are not configured.",
+    "errors": [
+      {
+        "start": 4,
+        "end": 14,
+        "original": "enviroment",
+        "correction": "environment",
+        "type": "non_word"
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "text": "We need to seperate the training and testing data.",
+    "errors": [
+      {
+        "start": 11,
+        "end": 19,
+        "original": "seperate",
+        "correction": "separate",
+        "type": "non_word"
+      }
+    ]
+  },
+  {
+    "id": "S07",
+    "text": "The experimant produced unexpected results.",
+    "errors": [
+      {
+        "start": 4,
+        "end": 14,
+        "original": "experimant",
+        "correction": "experiment",
+        "type": "non_word"
+      }
+    ]
+  },
+  {
+    "id": "S08",
+    "text": "I recieved teh report and will review it tomorow.",
+    "errors": [
+      {
+        "start": 2,
+        "end": 10,
+        "original": "recieved",
+        "correction": "received",
+        "type": "non_word"
+      },
+      {
+        "start": 11,
+        "end": 14,
+        "original": "teh",
+        "correction": "the",
+        "type": "non_word"
+      },
+      {
+        "start": 41,
+        "end": 48,
+        "original": "tomorow",
+        "correction": "tomorrow",
+        "type": "non_word"
+      }
+    ]
+  },
+  {
+    "id": "S09",
+    "text": "Their going to submit the assignment today.",
+    "errors": [
+      {
+        "start": 0,
+        "end": 5,
+        "original": "Their",
+        "correction": "They're",
+        "type": "real_word"
+      }
+    ]
+  },
+  {
+    "id": "S10",
+    "text": "Please put the files over their on the desk.",
+    "errors": [
+      {
+        "start": 26,
+        "end": 31,
+        "original": "their",
+        "correction": "there",
+        "type": "real_word"
+      }
+    ]
+  },
+  {
+    "id": "S11",
+    "text": "I want a peace of chocolate cake.",
+    "errors": [
+      {
+        "start": 9,
+        "end": 14,
+        "original": "peace",
+        "correction": "piece",
+        "type": "real_word"
+      }
+    ]
+  },
+  {
+    "id": "S12",
+    "text": "The manager will meat us after lunch.",
+    "errors": [
+      {
+        "start": 17,
+        "end": 21,
+        "original": "meat",
+        "correction": "meet",
+        "type": "real_word"
+      }
+    ]
+  },
+  {
+    "id": "S13",
+    "text": "We need to right a report about the results.",
+    "errors": [
+      {
+        "start": 11,
+        "end": 16,
+        "original": "right",
+        "correction": "write",
+        "type": "real_word"
+      }
+    ]
+  },
+  {
+    "id": "S14",
+    "text": "The whether is pleasant this morning.",
+    "errors": [
+      {
+        "start": 4,
+        "end": 11,
+        "original": "whether",
+        "correction": "weather",
+        "type": "real_word"
+      }
+    ]
+  },
+  {
+    "id": "S15",
+    "text": "She gave me some advise about the interview.",
+    "errors": [
+      {
+        "start": 17,
+        "end": 23,
+        "original": "advise",
+        "correction": "advice",
+        "type": "real_word"
+      }
+    ]
+  },
+  {
+    "id": "S16",
+    "text": "The new feature has a grate user interface.",
+    "errors": [
+      {
+        "start": 22,
+        "end": 27,
+        "original": "grate",
+        "correction": "great",
+        "type": "real_word"
+      }
+    ]
+  },
+  {
+    "id": "S17",
+    "text": "I recieved teh adress from my colegue.",
+    "errors": [
+      {
+        "start": 2,
+        "end": 10,
+        "original": "recieved",
+        "correction": "received",
+        "type": "non_word"
+      },
+      {
+        "start": 11,
+        "end": 14,
+        "original": "teh",
+        "correction": "the",
+        "type": "non_word"
+      },
+      {
+        "start": 15,
+        "end": 21,
+        "original": "adress",
+        "correction": "address",
+        "type": "non_word"
+      },
+      {
+        "start": 30,
+        "end": 37,
+        "original": "colegue",
+        "correction": "colleague",
+        "type": "non_word"
+      }
+    ]
+  },
+  {
+    "id": "S18",
+    "text": "Their are many benifits of using Python.",
+    "errors": [
+      {
+        "start": 0,
+        "end": 5,
+        "original": "Their",
+        "correction": "There",
+        "type": "real_word"
+      },
+      {
+        "start": 15,
+        "end": 23,
+        "original": "benifits",
+        "correction": "benefits",
+        "type": "non_word"
+      }
+    ]
+  },
+  {
+    "id": "S19",
+    "text": "We will sea the results after training the model.",
+    "errors": [
+      {
+        "start": 8,
+        "end": 11,
+        "original": "sea",
+        "correction": "see",
+        "type": "real_word"
+      }
+    ]
+  },
+  {
+    "id": "S20",
+    "text": "The patient was prescribed a dose of amoxcillin.",
+    "errors": [
+      {
+        "start": 37,
+        "end": 47,
+        "original": "amoxcillin",
+        "correction": "amoxicillin",
+        "type": "non_word"
+      }
+    ]
+  },
+  {
+    "id": "S21",
+    "text": "The scikit-learn pipeline uses a StandardScaler.",
+    "errors": []
+  },
+  {
+    "id": "S22",
+    "text": "The NumPy array is passed to the Pandas DataFrame.",
+    "errors": []
+  },
+  {
+    "id": "S23",
+    "text": "We trained a convolutional neural network using PyTorch.",
+    "errors": []
+  },
+  {
+    "id": "S24",
+    "text": "The Mumbai office uses the Andheri West laboratory.",
+    "errors": []
+  },
+  {
+    "id": "S25",
+    "text": "Dr. Mehta will review the MRI report on Monday.",
+    "errors": []
+  },
+  {
+    "id": "S26",
+    "text": "The patient needs a Complete Blood Count test.",
+    "errors": []
+  },
+  {
+    "id": "S27",
+    "text": "Please upload the BITS Pilani assignment to GitHub.",
+    "errors": []
+  },
+  {
+    "id": "S28",
+    "text": "The database query uses an SQL JOIN operation.",
+    "errors": []
+  },
+  {
+    "id": "S29",
+    "text": "I will meet you at the station tomorrow.",
+    "errors": []
+  },
+  {
+    "id": "S30",
+    "text": "Their report is ready, and they are waiting outside.",
+    "errors": []
+  },
+  {
+    "id": "S31",
+    "text": "The model achieved an accuracy of 92 percent.",
+    "errors": []
+  },
+  {
+    "id": "S32",
+    "text": "Please check whether the server is available.",
+    "errors": []
+  },
+  {
+    "id": "S33",
+    "text": "The weather forecast predicts heavy rain in Mumbai.",
+    "errors": []
+  },
+  {
+    "id": "S34",
+    "text": "She bought fresh bread from the local bakery.",
+    "errors": []
+  },
+  {
+    "id": "S35",
+    "text": "The software engineer deployed the Flask application.",
+    "errors": []
+  },
+  {
+    "id": "S36",
+    "text": "We will review the result after the experiment.",
+    "errors": []
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "approach": "baseline",
+    "TP": 17,
+    "FP": 54,
+    "FN": 9,
+    "precision": 0.2394,
+    "recall": 0.6538,
+    "f1": 0.3505,
+    "correction_accuracy": 0.5882,
+    "false_correction_rate": 0.216,
+    "correct_corrections": 10
+  },
+  {
+    "approach": "proposed",
+    "TP": 21,
+    "FP": 54,
+    "FN": 5,
+    "precision": 0.28,
+    "recall": 0.8077,
+    "f1": 0.4158,
+    "correction_accuracy": 0.619,
+    "false_correction_rate": 0.216,
+    "correct_corrections": 13
+  }
+]

@@ -1,0 +1,273 @@
+[
+  {
+    "id": "H01",
+    "domain": "healthcare",
+    "text": "The patint has hypertension.",
+    "expected": "The patient has hypertension.",
+    "baseline_errors": [
+      {
+        "start": 4,
+        "end": 10,
+        "original": "patint",
+        "correction": "patent",
+        "type": "non_word"
+      }
+    ],
+    "adaptive_errors": [
+      {
+        "start": 4,
+        "end": 10,
+        "original": "patint",
+        "correction": "patent",
+        "type": "non_word"
+      }
+    ]
+  },
+  {
+    "id": "H02",
+    "domain": "healthcare",
+    "text": "The patient have elevated BP.",
+    "expected": "The patient has elevated BP.",
+    "baseline_errors": [
+      {
+        "start": 26,
+        "end": 28,
+        "original": "BP",
+        "correction": "Be",
+        "type": "domain"
+      }
+    ],
+    "adaptive_errors": [ ]
+  },
+  {
+    "id": "H03",
+    "domain": "healthcare",
+    "text": "The patient was prescribed amoxcillin.",
+    "expected": "The patient was prescribed amoxicillin.",
+    "baseline_errors": [
+      {
+        "start": 27,
+        "end": 37,
+        "original": "amoxcillin",
+        "correction": "amoxicillin",
+        "type": "domain"
+      }
+    ],
+    "adaptive_errors": []
+  },
+  {
+    "id": "H04",
+    "domain": "healthcare",
+    "text": "Patient is NPO before surgery.",
+    "expected": "Patient is NPO before surgery.",
+    "baseline_errors": [
+      {
+        "start": 11,
+        "end": 14,
+        "original": "NPO",
+        "correction": "NO",
+        "type": "domain"
+      }
+    ],
+    "adaptive_errors": []
+  },
+  {
+    "id": "H05",
+    "domain": "healthcare",
+    "text": "The patient report chest pain and dizziness.",
+    "expected": "The patient reports chest pain and dizziness.",
+    "baseline_errors": [],
+    "adaptive_errors": []
+  },
+  {
+    "id": "H06",
+    "domain": "healthcare",
+    "text": "The CBC result was reviewed by the nurse.",
+    "expected": "The CBC result was reviewed by the nurse.",
+    "baseline_errors": [
+      {
+        "start": 4,
+        "end": 7,
+        "original": "CBC",
+        "correction": "CaB",
+        "type": "domain"
+      }
+    ],
+    "adaptive_errors": []
+  },
+  {
+    "id": "H07",
+    "domain": "healthcare",
+    "text": "She take warfarin every evening.",
+    "expected": "She takes warfarin every evening.",
+    "baseline_errors": [],
+    "adaptive_errors": []
+  },
+  {
+    "id": "H08",
+    "domain": "healthcare",
+    "text": "The patient has sever abdominal pain.",
+    "expected": "The patient has severe abdominal pain.",
+    "baseline_errors": [],
+    "adaptive_errors": []
+  },
+  {
+    "id": "H09",
+    "domain": "healthcare",
+    "text": "The patient is not allergic to penicillin.",
+    "expected": "The patient is not allergic to penicillin.",
+    "baseline_errors": [],
+    "adaptive_errors": []
+  },
+  {
+    "id": "H10",
+    "domain": "healthcare",
+    "text": "The blood culture was positive.",
+    "expected": "The blood culture was positive.",
+    "baseline_errors": [],
+    "adaptive_errors": []
+  },
+  {
+    "id": "S01",
+    "domain": "software",
+    "text": "The API return an error.",
+    "expected": "The API returns an error.",
+    "baseline_errors": [],
+    "adaptive_errors": []
+  },
+  {
+    "id": "S02",
+    "domain": "software",
+    "text": "The dependancy is missing from requirements.txt.",
+    "expected": "The dependency is missing from requirements.txt.",
+    "baseline_errors": [
+      {
+        "start": 31,
+        "end": 47,
+        "original": "requirements.txt",
+        "correction": "requirements",
+        "type": "domain"
+      }
+    ],
+    "adaptive_errors": []
+  },
+  {
+    "id": "S03",
+    "domain": "software",
+    "text": "The application have crashed after deployment.",
+    "expected": "The application has crashed after deployment.",
+    "baseline_errors": [],
+    "adaptive_errors": []
+  },
+  {
+    "id": "S04",
+    "domain": "software",
+    "text": "Create a new Git branch before merging.",
+    "expected": "Create a new Git branch before merging.",
+    "baseline_errors": [
+      {
+        "start": 13,
+        "end": 16,
+        "original": "Git",
+        "correction": "Get",
+        "type": "domain"
+      }
+    ],
+    "adaptive_errors": []
+  },
+  {
+    "id": "S05",
+    "domain": "software",
+    "text": "The developer pushed the chnage to production.",
+    "expected": "The developer pushed the change to production.",
+    "baseline_errors": [
+      {
+        "start": 25,
+        "end": 31,
+        "original": "chnage",
+        "correction": "change",
+        "type": "non_word"
+      }
+    ],
+    "adaptive_errors": [
+      {
+        "start": 25,
+        "end": 31,
+        "original": "chnage",
+        "correction": "change",
+        "type": "non_word"
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "domain": "software",
+    "text": "The server returned HTTP 404.",
+    "expected": "The server returned HTTP 404.",
+    "baseline_errors": [
+      {
+        "start": 20,
+        "end": 24,
+        "original": "HTTP",
+        "correction": "HelP",
+        "type": "domain"
+      },
+      {
+        "start": 25,
+        "end": 28,
+        "original": "404",
+        "correction": "sToP",
+        "type": "domain"
+      }
+    ],
+    "adaptive_errors": []
+  },
+  {
+    "id": "S07",
+    "domain": "software",
+    "text": "The cache were cleared after the update.",
+    "expected": "The cache was cleared after the update.",
+    "baseline_errors": [],
+    "adaptive_errors": []
+  },
+  {
+    "id": "S08",
+    "domain": "software",
+    "text": "The team culture improved after the release.",
+    "expected": "The team culture improved after the release.",
+    "baseline_errors": [],
+    "adaptive_errors": []
+  },
+  {
+    "id": "S09",
+    "domain": "software",
+    "text": "The developer has not committed the fix.",
+    "expected": "The developer has not committed the fix.",
+    "baseline_errors": [],
+    "adaptive_errors": []
+  },
+  {
+    "id": "S10",
+    "domain": "software",
+    "text": "The server response came form the cache.",
+    "expected": "The server response came from the cache.",
+    "baseline_errors": [
+      {
+        "start": 25,
+        "end": 29,
+        "original": "form",
+        "correction": "from",
+        "type": "real_word"
+      }
+    ],
+    "adaptive_errors": [
+      {
+        "start": 25,
+        "end": 29,
+        "original": "form",
+        "correction": "from",
+        "type": "real_word"
+      }
+    ]
+  }
+]

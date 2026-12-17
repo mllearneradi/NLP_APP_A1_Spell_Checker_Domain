@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Spell Checker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>NLP Application - Assignment 1</h1>
+    <h1>Intelligent Spell Checker with Domain - Adaptive Grammar Correction</h1>
+    <label for="approach">Correction approach</label>
+    <select id="approach">
+        <option value="proposed">Task A - Proposed (context-aware)</option>
+        <option value="baseline">Task A - Baseline (dictionary/edit distance)</option>
+        <option value="strategy1">Task B - General Purpose Spell Checker</option>
+        <option value="strategy2">Task B - Domain Adaptive Spell Checker</option>
+    </select>
+
+    <label for="domain">Application domain</label>
+    <select id="domain">
+        <option value="auto">Auto-detect</option>
+        <option value="healthcare">Healthcare</option>
+        <option value="software_engineering">Software engineering</option>
+        <option value="both">Mixed / both domains</option>
+    </select>
+
+    <p>Enter text containing multiple sentences.</p>
+
+    <textarea id="inputText"
+              placeholder="Enter your text here..."></textarea>
+
+    <button onclick="checkSpelling()">
+        Check Spelling
+    </button>
+
+    <h2>Detected Errors</h2>
+
+    <div id="highlightedText"></div>
+
+    <div id="errorContainer"></div>
+
+    <button onclick="applyCorrections()">
+        Apply Selected Corrections
+    </button>
+
+    <h2>Original Text</h2>
+
+    <div id="originalText" class="output"></div>
+
+    <h2>Corrected Text</h2>
+
+    <div id="correctedText" class="output"></div>
+
+    <!-- Evaluation is added to the existing page. -->
+    <section class="evaluation-section">
+        <h2>Spell Checker Evaluation</h2>
+        <p>
+            Compare the Baseline and Proposed spell-checking approaches
+            using the evaluation dataset.
+        </p>
+
+        <form action="{{ url_for('evaluate_spell_checkers') }}"
+              method="POST">
+            <button type="submit" class="evaluation-button">
+                Run Evaluation For Task A
+            </button>
+        </form>
+
+        <form action="{{ url_for('evaluate_spell_checkers_taskb') }}"
+              method="POST">
+            <button type="submit" class="evaluation-button">
+                Run Evaluation For Task B
+            </button>
+        </form>
+
+        {% if evaluation_error %}
+            <p class="evaluation-error">
+                Evaluation failed: {{ evaluation_error }}
+            </p>
+        {% endif %}
+
+        {% if taskb %}
+            <p>
+                Domain 1 : {{ domain_1 }}
+            <p>
+            <p>
+                Domain 2 : {{ domain_2 }}
+            </p>
+        {% endif %}
+
+        {% if evaluation_summaries %}
+            <h3>Performance Comparison</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            {% for summary in evaluation_summaries %}
+                                <th>{{ summary.approach|title }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for label, key in [
+                            ('True Positives', 'TP'),
+                            ('False Positives', 'FP'),
+                            ('False Negatives', 'FN'),
+                            ('Precision', 'precision'),
+                            ('Recall', 'recall'),
+                            ('F1 Score', 'f1'),
+                            ('Correction Accuracy', 'correction_accuracy'),
+                            ('False Correction Rate', 'false_correction_rate'),
+                            ('Correct Corrections', 'correct_corrections')
+                        ] %}
+                            <tr>
+                                <td>{{ label }}</td>
+                                {% for summary in evaluation_summaries %}
+                                    <td>{{ summary[key] }}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Sentence-wise Evaluation Details</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th rowspan="2">Sentence ID</th>
+                            <th rowspan="2">Gold Errors</th>
+
+                            <th colspan="4">Baseline</th>
+                            <th colspan="4">Proposed</th>
+                        </tr>
+                        <tr>
+                            <th>Predicted Errors</th>
+                            <th>TP</th>
+                            <th>FP</th>
+                            <th>FN</th>
+                            <th>Predicted Errors</th>
+                            <th>TP</th>
+                            <th>FP</th>
+                            <th>FN</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in evaluation_details %}
+                            <tr>
+                                <td>{{ row.sentence_id }}</td>
+                                <td>{{ row.gold_errors }}</td>
+                                <td>{{ row.baseline_predicted_errors or row.strategy1_predicted_errors }}</td>
+                                <td>{{ row.baseline_true_positives or row.strategy1_true_positives }}</td>
+                                <td>{{ row.baseline_false_positives or row.strategy1_false_positives }}</td>
+                                <td>{{ row.baseline_false_negatives or row.strategy1_false_negatives }}</td>
+                                <td>{{ row.proposed_predicted_errors or row.strategy2_predicted_errors }}</td>
+                                <td>{{ row.proposed_true_positives or row.strategy2_true_positives }}</td>
+                                <td>{{ row.proposed_false_positives or row.strategy2_false_positives }}</td>
+                                <td>{{ row.proposed_false_negatives or row.strategy2_false_negatives }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                Reports saved to
+                <code>{{ summary_path }}</code>
+                and
+                <code>{{ csv_path }}</code>.
+            </p>
+        {% endif %}
+    </section>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
